@@ -15,7 +15,7 @@ const pool = new Pool({
 });
 
 // Kiểm tra kết nối PostgreSQL
-const testConnection = async () => {
+const testConnection = async () => { // Kiem tra backend co truy cap duoc db ko
   try {
     // pool.query(): thuc hien SQL
     const result = await pool.query(`
