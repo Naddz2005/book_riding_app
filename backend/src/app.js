@@ -11,6 +11,7 @@ const serviceRoutes = require("./routes/service.routes");
 const orderRoutes = require("./routes/order.routes");
 const restaurantRoutes = require("./routes/restaurant.routes");
 const foodCategoryRoutes = require("./routes/foodCategory.routes");
+const menuItemRoutes = require("./routes/menuItem.routes");
 
 const app = express();
 
@@ -47,5 +48,6 @@ app.use("/api/admin/services", serviceRoutes);
 app.use("/api/admin/orders", orderRoutes);
 app.use("/api/admin/restaurants", restaurantRoutes);
 app.use("/api/admin/food-categories", foodCategoryRoutes);
+app.use("/api/admin/menu-items", menuItemRoutes);
 
 module.exports = app;
