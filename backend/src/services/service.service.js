@@ -1,3 +1,4 @@
+
 const serviceRepository = require("../repositories/service.repository");
 
 // Lấy danh sách dịch vụ
@@ -62,8 +63,13 @@ const getServiceById = async (serviceId) => {
 
 // Thêm dịch vụ mới
 const createService = async (serviceData) => {
-  const { ma_dich_vu, ten_dich_vu, mo_ta, gia_co_ban, gia_moi_km } =
-    serviceData;
+  const {
+    ma_dich_vu,
+    ten_dich_vu,
+    mo_ta,
+    gia_co_ban,
+    gia_moi_km,
+  } = serviceData;
 
   if (!ma_dich_vu || typeof ma_dich_vu !== "string") {
     throw new Error("Mã dịch vụ không được để trống.");
@@ -84,7 +90,11 @@ const createService = async (serviceData) => {
     throw new Error("Tên dịch vụ không được vượt quá 100 ký tự.");
   }
 
-  if (mo_ta !== undefined && mo_ta !== null && typeof mo_ta !== "string") {
+  if (
+    mo_ta !== undefined &&
+    mo_ta !== null &&
+    typeof mo_ta !== "string"
+  ) {
     throw new Error("Mô tả dịch vụ không hợp lệ.");
   }
 
@@ -111,9 +121,8 @@ const createService = async (serviceData) => {
     throw new Error("Giá mỗi kilomet phải là số không âm.");
   }
 
-  const existingService = await serviceRepository.findServiceByCode(
-    serviceCode
-  );
+  const existingService =
+    await serviceRepository.findServiceByCode(serviceCode);
 
   if (existingService) {
     throw new Error("Mã dịch vụ đã tồn tại.");
@@ -136,7 +145,12 @@ const updateService = async (serviceId, serviceData) => {
     throw new Error("ID dịch vụ không hợp lệ.");
   }
 
-  const { ten_dich_vu, mo_ta, gia_co_ban, gia_moi_km } = serviceData;
+  const {
+    ten_dich_vu,
+    mo_ta,
+    gia_co_ban,
+    gia_moi_km,
+  } = serviceData;
 
   if (!ten_dich_vu || typeof ten_dich_vu !== "string") {
     throw new Error("Tên dịch vụ không được để trống.");
@@ -148,7 +162,11 @@ const updateService = async (serviceId, serviceData) => {
     throw new Error("Tên dịch vụ không được vượt quá 100 ký tự.");
   }
 
-  if (mo_ta !== undefined && mo_ta !== null && typeof mo_ta !== "string") {
+  if (
+    mo_ta !== undefined &&
+    mo_ta !== null &&
+    typeof mo_ta !== "string"
+  ) {
     throw new Error("Mô tả dịch vụ không hợp lệ.");
   }
 
@@ -175,7 +193,8 @@ const updateService = async (serviceId, serviceData) => {
     throw new Error("Giá mỗi kilomet phải là số không âm.");
   }
 
-  const existingService = await serviceRepository.getServiceById(id);
+  const existingService =
+    await serviceRepository.getServiceById(id);
 
   if (!existingService) {
     throw new Error("Không tìm thấy dịch vụ.");
