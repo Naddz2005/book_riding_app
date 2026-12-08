@@ -1,0 +1,134 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../features/auth/providers/auth_provider.dart';
+import '../../features/auth/screens/login_screen.dart';
+import '../../features/dashboard/screens/dashboard_screen.dart';
+import '../../features/layout/screens/admin_layout.dart';
+import '../../features/accounts/screens/accounts_screen.dart';
+import '../../features/layout/screens/admin_layout.dart';
+
+class AppRouter {
+  AppRouter._();
+
+  static GoRouter create(AuthProvider authProvider) {
+    return GoRouter(
+      initialLocation: '/',
+      refreshListenable: authProvider,
+
+      redirect: (context, state) {
+        final location = state.matchedLocation;
+
+        if (authProvider.isInitializing) {
+          return location == '/' ? null : '/';
+        }
+
+        final isLoggedIn = authProvider.isAuthenticated;
+        final isLoginPage = location == '/login';
+
+        if (!isLoggedIn) {
+          return isLoginPage ? null : '/login';
+        }
+
+        if (isLoginPage || location == '/') {
+          return '/dashboard';
+        }
+
+        return null;
+      },
+
+      routes: [
+        GoRoute(
+          path: '/',
+          builder: (_, _) =>
+              const Scaffold(body: Center(child: CircularProgressIndicator())),
+        ),
+
+        GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+
+        ShellRoute(
+          builder: (context, state, child) {
+            return AdminLayout(child: child);
+          },
+          routes: [
+            GoRoute(
+              path: '/dashboard',
+              builder: (_, _) => const DashboardScreen(),
+            ),
+            GoRoute(
+              path: '/accounts',
+              builder: (context, state) => const AccountsScreen(),
+            ),
+            GoRoute(
+              path: '/drivers',
+              builder: (_, _) => const AdminPlaceholderScreen(
+                title: 'Quản lý tài xế',
+                description:
+                    'Xem danh sách, xét duyệt và quản lý trạng thái tài xế.',
+                icon: Icons.directions_car_outlined,
+              ),
+            ),
+            GoRoute(
+              path: '/customers',
+              builder: (_, _) => const AdminPlaceholderScreen(
+                title: 'Quản lý khách hàng',
+                description: 'Theo dõi danh sách và trạng thái khách hàng.',
+                icon: Icons.people_outline,
+              ),
+            ),
+            GoRoute(
+              path: '/orders',
+              builder: (_, _) => const AdminPlaceholderScreen(
+                title: 'Quản lý đơn hàng',
+                description: 'Theo dõi thông tin và lịch sử đơn hàng.',
+                icon: Icons.receipt_long_outlined,
+              ),
+            ),
+            GoRoute(
+              path: '/services',
+              builder: (_, _) => const AdminPlaceholderScreen(
+                title: 'Quản lý dịch vụ',
+                description: 'Quản lý các dịch vụ BIKE, CAR, FOOD và EXPRESS.',
+                icon: Icons.miscellaneous_services_outlined,
+              ),
+            ),
+            GoRoute(
+              path: '/restaurants',
+              builder: (_, _) => const AdminPlaceholderScreen(
+                title: 'Quản lý nhà hàng',
+                description: 'Quản lý danh sách và trạng thái nhà hàng.',
+                icon: Icons.restaurant_outlined,
+              ),
+            ),
+            GoRoute(
+              path: '/food-categories',
+              builder: (_, _) => const AdminPlaceholderScreen(
+                title: 'Danh mục món ăn',
+                description: 'Quản lý các danh mục món ăn của nhà hàng.',
+                icon: Icons.category_outlined,
+              ),
+            ),
+            GoRoute(
+              path: '/menu-items',
+              builder: (_, _) => const AdminPlaceholderScreen(
+                title: 'Quản lý món ăn',
+                description:
+                    'Quản lý thực đơn và trạng thái kinh doanh món ăn.',
+                icon: Icons.fastfood_outlined,
+              ),
+            ),
+            GoRoute(
+              path: '/profile',
+              builder: (_, _) => const AdminPlaceholderScreen(
+                title: 'Hồ sơ Admin',
+                description:
+                    'Cập nhật thông tin cá nhân và đổi mật khẩu quản trị.',
+                icon: Icons.account_circle_outlined,
+              ),
+            ),
+          ],
+        ),
+      ],
+    );
+  }
+}
