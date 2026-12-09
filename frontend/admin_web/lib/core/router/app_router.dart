@@ -6,7 +6,8 @@ import '../../features/auth/screens/login_screen.dart';
 import '../../features/dashboard/screens/dashboard_screen.dart';
 import '../../features/layout/screens/admin_layout.dart';
 import '../../features/accounts/screens/accounts_screen.dart';
-import '../../features/layout/screens/admin_layout.dart';
+import '../../features/drivers/screens/drivers_screen.dart';
+import '../../features/drivers/screens/driver_detail_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -61,12 +62,15 @@ class AppRouter {
             ),
             GoRoute(
               path: '/drivers',
-              builder: (_, _) => const AdminPlaceholderScreen(
-                title: 'Quản lý tài xế',
-                description:
-                    'Xem danh sách, xét duyệt và quản lý trạng thái tài xế.',
-                icon: Icons.directions_car_outlined,
-              ),
+              builder: (context, state) => const DriversScreen(),
+            ),
+            GoRoute(
+              path: '/drivers/:id',
+              builder: (context, state) {
+                final driverId = state.pathParameters['id']!;
+
+                return DriverDetailScreen(driverId: driverId);
+              },
             ),
             GoRoute(
               path: '/customers',

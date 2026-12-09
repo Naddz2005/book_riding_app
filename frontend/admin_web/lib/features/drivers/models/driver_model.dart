@@ -9,6 +9,7 @@ class DriverModel {
   final int tongChuyenThanhCong;
   final double diemDanhGia;
   final DateTime? ngayTao;
+  final DateTime? ngayTaoTaiKhoan;
   final String tenDangNhap;
   final String soDienThoai;
   final String? email;
@@ -29,6 +30,7 @@ class DriverModel {
     required this.soDienThoai,
     required this.email,
     required this.trangThaiTaiKhoan,
+    this.ngayTaoTaiKhoan,
   });
 
   factory DriverModel.fromJson(Map<String, dynamic> json) {
@@ -45,6 +47,9 @@ class DriverModel {
       diemDanhGia:
           double.tryParse(json['diem_danh_gia']?.toString() ?? '') ?? 0,
       ngayTao: DateTime.tryParse(json['ngay_tao']?.toString() ?? ''),
+      ngayTaoTaiKhoan: DateTime.tryParse(
+        json['ngay_tao_tai_khoan']?.toString() ?? '',
+      ),
       tenDangNhap: json['ten_dang_nhap']?.toString() ?? '',
       soDienThoai: json['so_dien_thoai']?.toString() ?? '',
       email: json['email']?.toString(),

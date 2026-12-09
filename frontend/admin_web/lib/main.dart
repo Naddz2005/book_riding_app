@@ -5,6 +5,7 @@ import 'features/auth/providers/auth_provider.dart';
 import 'core/router/app_router.dart';
 import 'features/dashboard/providers/dashboard_provider.dart';
 import 'features/accounts/providers/account_provider.dart';
+import 'features/drivers/providers/driver_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -43,6 +44,7 @@ class _AdminAppState extends State<AdminApp> {
         ChangeNotifierProvider<AuthProvider>.value(value: _authProvider),
         ChangeNotifierProvider(create: (_) => DashboardProvider()),
         ChangeNotifierProvider(create: (_) => AccountProvider()),
+        ChangeNotifierProvider(create: (_) => DriverProvider()),
       ],
       child: MaterialApp.router(
         title: 'Ride Booking Admin',
