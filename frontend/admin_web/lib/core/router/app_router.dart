@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import '../../features/auth/providers/auth_provider.dart';
 import '../../features/auth/screens/login_screen.dart';
 import '../../features/dashboard/screens/dashboard_screen.dart';
+import '../../features/food_categories/screens/food_categories_screen.dart';
 import '../../features/layout/screens/admin_layout.dart';
 import '../../features/accounts/screens/accounts_screen.dart';
 import '../../features/drivers/screens/drivers_screen.dart';
@@ -16,6 +17,7 @@ import '../../features/services/screens/services_screen.dart';
 import '../../features/services/screens/service_detail_screen.dart';
 import '../../features/restaurants/screens/restaurants_screen.dart';
 import '../../features/restaurants/screens/restaurant_detail_screen.dart';
+import '../../features/food_categories/screens/food_category_detail_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -122,11 +124,15 @@ class AppRouter {
             ),
             GoRoute(
               path: '/food-categories',
-              builder: (_, _) => const AdminPlaceholderScreen(
-                title: 'Danh mục món ăn',
-                description: 'Quản lý các danh mục món ăn của nhà hàng.',
-                icon: Icons.category_outlined,
-              ),
+              builder: (context, state) => const FoodCategoriesScreen(),
+            ),
+            GoRoute(
+              path: '/food-categories/:id',
+              builder: (context, state) {
+                final id = state.pathParameters['id']!;
+
+                return FoodCategoryDetailScreen(categoryId: id);
+              },
             ),
             GoRoute(
               path: '/menu-items',
