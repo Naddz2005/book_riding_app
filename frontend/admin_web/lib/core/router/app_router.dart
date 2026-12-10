@@ -12,6 +12,8 @@ import '../../features/customers/screens/customer_detail_screen.dart';
 import '../../features/customers/screens/customers_screen.dart';
 import '../../features/orders/screens/orders_screen.dart';
 import '../../features/orders/screens/order_detail_screen.dart';
+import '../../features/services/screens/services_screen.dart';
+import '../../features/services/screens/service_detail_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -95,11 +97,15 @@ class AppRouter {
             ),
             GoRoute(
               path: '/services',
-              builder: (_, _) => const AdminPlaceholderScreen(
-                title: 'Quản lý dịch vụ',
-                description: 'Quản lý các dịch vụ BIKE, CAR, FOOD và EXPRESS.',
-                icon: Icons.miscellaneous_services_outlined,
-              ),
+              builder: (_, _) => const ServicesScreen(),
+            ),
+            GoRoute(
+              path: '/services/:id',
+              builder: (context, state) {
+                return ServiceDetailScreen(
+                  serviceId: state.pathParameters['id']!,
+                );
+              },
             ),
             GoRoute(
               path: '/restaurants',

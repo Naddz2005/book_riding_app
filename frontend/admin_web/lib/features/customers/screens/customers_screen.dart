@@ -197,8 +197,6 @@ class _CustomersScreenState extends State<CustomersScreen> {
   }
 
   Widget _buildHeader(CustomerProvider provider) {
-    final total = provider.pagination?.total ?? 0;
-
     return Row(
       children: [
         const Expanded(

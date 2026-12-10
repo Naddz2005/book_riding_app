@@ -8,6 +8,7 @@ import 'features/accounts/providers/account_provider.dart';
 import 'features/drivers/providers/driver_provider.dart';
 import 'features/customers/providers/customer_provider.dart';
 import 'features/orders/providers/order_provider.dart';
+import 'features/services/providers/service_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -51,6 +52,9 @@ class _AdminAppState extends State<AdminApp> {
           create: (_) => CustomerProvider(),
         ),
         ChangeNotifierProvider<OrderProvider>(create: (_) => OrderProvider()),
+        ChangeNotifierProvider<ServiceProvider>(
+          create: (_) => ServiceProvider(),
+        ),
       ],
       child: MaterialApp.router(
         title: 'Ride Booking Admin',
