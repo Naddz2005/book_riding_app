@@ -11,6 +11,8 @@ import '../../features/drivers/screens/drivers_screen.dart';
 import '../../features/drivers/screens/driver_detail_screen.dart';
 import '../../features/customers/screens/customer_detail_screen.dart';
 import '../../features/customers/screens/customers_screen.dart';
+import '../../features/menu_items/screens/menu_item_detail_screen.dart';
+import '../../features/menu_items/screens/menu_items_screen.dart';
 import '../../features/orders/screens/orders_screen.dart';
 import '../../features/orders/screens/order_detail_screen.dart';
 import '../../features/services/screens/services_screen.dart';
@@ -136,12 +138,16 @@ class AppRouter {
             ),
             GoRoute(
               path: '/menu-items',
-              builder: (_, _) => const AdminPlaceholderScreen(
-                title: 'Quản lý món ăn',
-                description:
-                    'Quản lý thực đơn và trạng thái kinh doanh món ăn.',
-                icon: Icons.fastfood_outlined,
-              ),
+              builder: (context, state) => const MenuItemsScreen(),
+            ),
+
+            GoRoute(
+              path: '/menu-items/:id',
+              builder: (context, state) {
+                final id = state.pathParameters['id']!;
+
+                return MenuItemDetailScreen(id: id);
+              },
             ),
             GoRoute(
               path: '/profile',
