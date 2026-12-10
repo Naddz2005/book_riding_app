@@ -14,6 +14,8 @@ import '../../features/orders/screens/orders_screen.dart';
 import '../../features/orders/screens/order_detail_screen.dart';
 import '../../features/services/screens/services_screen.dart';
 import '../../features/services/screens/service_detail_screen.dart';
+import '../../features/restaurants/screens/restaurants_screen.dart';
+import '../../features/restaurants/screens/restaurant_detail_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -109,10 +111,13 @@ class AppRouter {
             ),
             GoRoute(
               path: '/restaurants',
-              builder: (_, _) => const AdminPlaceholderScreen(
-                title: 'Quản lý nhà hàng',
-                description: 'Quản lý danh sách và trạng thái nhà hàng.',
-                icon: Icons.restaurant_outlined,
+              builder: (context, state) => const RestaurantsScreen(),
+            ),
+
+            GoRoute(
+              path: '/restaurants/:id',
+              builder: (context, state) => RestaurantDetailScreen(
+                restaurantId: state.pathParameters['id']!,
               ),
             ),
             GoRoute(
