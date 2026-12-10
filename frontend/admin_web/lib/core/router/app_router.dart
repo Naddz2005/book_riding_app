@@ -10,6 +10,8 @@ import '../../features/drivers/screens/drivers_screen.dart';
 import '../../features/drivers/screens/driver_detail_screen.dart';
 import '../../features/customers/screens/customer_detail_screen.dart';
 import '../../features/customers/screens/customers_screen.dart';
+import '../../features/orders/screens/orders_screen.dart';
+import '../../features/orders/screens/order_detail_screen.dart';
 
 class AppRouter {
   AppRouter._();
@@ -83,13 +85,13 @@ class AppRouter {
               builder: (context, state) =>
                   CustomerDetailScreen(customerId: state.pathParameters['id']!),
             ),
+            GoRoute(path: '/orders', builder: (_, _) => const OrdersScreen()),
             GoRoute(
-              path: '/orders',
-              builder: (_, _) => const AdminPlaceholderScreen(
-                title: 'Quản lý đơn hàng',
-                description: 'Theo dõi thông tin và lịch sử đơn hàng.',
-                icon: Icons.receipt_long_outlined,
-              ),
+              path: '/orders/:id',
+              builder: (context, state) {
+                final orderId = state.pathParameters['id']!;
+                return OrderDetailScreen(orderId: orderId);
+              },
             ),
             GoRoute(
               path: '/services',
