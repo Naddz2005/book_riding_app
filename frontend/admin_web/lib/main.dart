@@ -14,6 +14,7 @@ import 'package:admin_web/features/restaurants/providers/restaurant_provider.dar
 
 import 'features/food_categories/providers/food_category_provider.dart';
 import 'features/menu_items/providers/menu_item_provider.dart';
+import 'features/profile/providers/profile_provider.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +64,7 @@ class _AdminAppState extends State<AdminApp> {
         ChangeNotifierProvider(create: (_) => RestaurantProvider()),
         ChangeNotifierProvider(create: (_) => FoodCategoryProvider()),
         ChangeNotifierProvider(create: (_) => MenuItemProvider()),
+        ChangeNotifierProvider(create: (_) => ProfileProvider()),
       ],
       child: MaterialApp.router(
         title: 'Ride Booking Admin',

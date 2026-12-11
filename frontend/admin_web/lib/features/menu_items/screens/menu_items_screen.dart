@@ -79,9 +79,9 @@ class _MenuItemsScreenState extends State<MenuItemsScreen> {
         _categoryService.getCategories(page: 1, limit: 100),
       ]);
 
-      final restaurantResult = results[0] as Map<String, dynamic>;
+      final restaurantResult = results[0];
 
-      final categoryResult = results[1] as Map<String, dynamic>;
+      final categoryResult = results[1];
 
       final restaurantList =
           restaurantResult['restaurants'] as List<RestaurantModel>? ?? [];

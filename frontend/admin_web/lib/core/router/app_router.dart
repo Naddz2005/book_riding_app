@@ -15,6 +15,7 @@ import '../../features/menu_items/screens/menu_item_detail_screen.dart';
 import '../../features/menu_items/screens/menu_items_screen.dart';
 import '../../features/orders/screens/orders_screen.dart';
 import '../../features/orders/screens/order_detail_screen.dart';
+import '../../features/profile/screens/profile_screen.dart';
 import '../../features/services/screens/services_screen.dart';
 import '../../features/services/screens/service_detail_screen.dart';
 import '../../features/restaurants/screens/restaurants_screen.dart';
@@ -151,12 +152,7 @@ class AppRouter {
             ),
             GoRoute(
               path: '/profile',
-              builder: (_, _) => const AdminPlaceholderScreen(
-                title: 'Hồ sơ Admin',
-                description:
-                    'Cập nhật thông tin cá nhân và đổi mật khẩu quản trị.',
-                icon: Icons.account_circle_outlined,
-              ),
+              builder: (context, state) => const ProfileScreen(),
             ),
           ],
         ),
