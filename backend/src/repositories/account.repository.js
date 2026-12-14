@@ -1,6 +1,8 @@
 const { pool } = require("../config/db");
 
 // Lấy danh sách tài khoản
+
+// Lấy danh sách tài khoản
 const getAccounts = async ({
   page = 1,
   limit = 10,
@@ -49,7 +51,7 @@ const getAccounts = async ({
   const countResult = await pool.query(countQuery, values);
   const total = Number(countResult.rows[0].total);
 
-  // Tính phân trang
+  // Tính vị trí bắt đầu
   const offset = (page - 1) * limit;
 
   // Lấy dữ liệu tài khoản
@@ -71,14 +73,10 @@ const getAccounts = async ({
 
   const dataResult = await pool.query(dataQuery, [...values, limit, offset]);
 
+  // Chỉ trả dữ liệu và tổng số bản ghi
   return {
     accounts: dataResult.rows,
-    pagination: {
-      page,
-      limit,
-      total,
-      total_pages: Math.ceil(total / limit),
-    },
+    total,
   };
 };
 

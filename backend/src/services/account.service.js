@@ -35,8 +35,8 @@ const getAccounts = async (query) => {
     keyword: keyword.trim(),
     role,
     status,
+    page: parsedPage,
     limit: parsedLimit,
-    offset: (parsedPage - 1) * parsedLimit,
   });
 
   return {

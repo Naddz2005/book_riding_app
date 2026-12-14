@@ -55,3 +55,10 @@ desktop.ini
 coverage/
 *.tmp
 *.bak
+
+
+# Database backups
+database_backup/
+*.dump
+*.backup
+*.sql
