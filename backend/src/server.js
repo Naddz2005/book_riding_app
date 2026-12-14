@@ -11,7 +11,7 @@ const startServer = async () => {
     await testConnection();
 
     // Khởi động Express Server
-    const server = app.listen(PORT, () => {
+    const server = app.listen(PORT, "0.0.0.0", () => {
       console.log("================================");
       console.log("Ride Booking Backend Server");
       console.log(`Server running at: http://localhost:${PORT}`);
