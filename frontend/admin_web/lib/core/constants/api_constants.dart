@@ -2,7 +2,7 @@ class ApiConstants {
   ApiConstants._();
 
   // Địa chỉ Backend chạy trên máy tính hiện tại
-  static const String baseUrl = 'http://localhost:3000/api';
+  static const String baseUrl = 'https://book-riding-app.onrender.com/api';
 
   // API đăng nhập Admin
   static const String adminLogin = '/admin/auth/login';

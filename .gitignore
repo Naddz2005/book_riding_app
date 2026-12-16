@@ -62,3 +62,11 @@ database_backup/
 *.dump
 *.backup
 *.sql
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+
+# Flutter build
+build/
