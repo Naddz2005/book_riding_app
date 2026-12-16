@@ -13,6 +13,8 @@ const restaurantRoutes = require("./routes/restaurant.routes");
 const foodCategoryRoutes = require("./routes/foodCategory.routes");
 const menuItemRoutes = require("./routes/menuItem.routes");
 
+const passengerAuthRoutes = require("./routes/passengerAuth.routes");
+
 const app = express();
 
 // Middleware
@@ -49,5 +51,7 @@ app.use("/api/admin/orders", orderRoutes);
 app.use("/api/admin/restaurants", restaurantRoutes);
 app.use("/api/admin/food-categories", foodCategoryRoutes);
 app.use("/api/admin/menu-items", menuItemRoutes);
+
+app.use("/api/passenger/auth", passengerAuthRoutes);
 
 module.exports = app;
