@@ -22,4 +22,12 @@ router.get(
   passengerAuthController.getMe
 );
 
+// Cập nhật thông tin Passenger hiện tại
+router.put(
+  "/me",
+  authenticateToken,
+  authorizeRoles("PASSENGER"),
+  passengerAuthController.updateMe
+);
+
 module.exports = router;

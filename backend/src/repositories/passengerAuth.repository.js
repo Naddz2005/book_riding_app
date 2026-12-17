@@ -175,9 +175,114 @@ const getPassengerByAccountId = async (accountId) => {
   return result.rows[0] || null;
 };
 
+// Cập nhật thông tin hồ sơ Passenger bằng transaction
+const updatePassengerProfile = async (
+  accountId,
+  { email, so_dien_thoai, ho_ten, ngay_sinh, gioi_tinh, anh_dai_dien }
+) => {
+  const client = await pool.connect();
+
+  try {
+    await client.query("BEGIN");
+
+    // Khóa tài khoản trong thời gian cập nhật
+    const accountResult = await client.query(
+      `
+        SELECT tai_khoan_id, vai_tro, trang_thai
+        FROM tai_khoan
+        WHERE tai_khoan_id = $1
+        FOR UPDATE
+      `,
+      [accountId]
+    );
+
+    const account = accountResult.rows[0];
+
+    if (!account || account.vai_tro !== "PASSENGER") {
+      const error = new Error("Không tìm thấy tài khoản khách hàng.");
+      error.statusCode = 404;
+      throw error;
+    }
+
+    if (account.trang_thai !== "ACTIVE") {
+      const error = new Error("Tài khoản hiện không thể cập nhật hồ sơ.");
+      error.statusCode = 403;
+      throw error;
+    }
+
+    // Cập nhật thông tin tài khoản
+    await client.query(
+      `
+        UPDATE tai_khoan
+        SET
+          email = $1,
+          so_dien_thoai = $2
+        WHERE tai_khoan_id = $3
+      `,
+      [email, so_dien_thoai, accountId]
+    );
+
+    // Cập nhật thông tin khách hàng
+    const customerResult = await client.query(
+      `
+        UPDATE khach_hang
+        SET
+          ho_ten = $1,
+          ngay_sinh = $2,
+          gioi_tinh = $3,
+          anh_dai_dien = $4
+        WHERE tai_khoan_id = $5
+        RETURNING khach_hang_id
+      `,
+      [ho_ten, ngay_sinh, gioi_tinh, anh_dai_dien, accountId]
+    );
+
+    if (customerResult.rowCount === 0) {
+      const error = new Error("Không tìm thấy hồ sơ khách hàng.");
+      error.statusCode = 404;
+      throw error;
+    }
+
+    // Lấy hồ sơ mới nhất
+    const profileResult = await client.query(
+      `
+        SELECT
+          tk.tai_khoan_id,
+          tk.ten_dang_nhap,
+          tk.email,
+          tk.so_dien_thoai,
+          tk.vai_tro,
+          tk.trang_thai,
+          tk.ngay_tao AS ngay_tao_tai_khoan,
+          kh.khach_hang_id,
+          kh.ho_ten,
+          kh.ngay_sinh,
+          kh.gioi_tinh,
+          kh.anh_dai_dien,
+          kh.ngay_tao AS ngay_tao_ho_so
+        FROM tai_khoan tk
+        INNER JOIN khach_hang kh
+          ON tk.tai_khoan_id = kh.tai_khoan_id
+        WHERE tk.tai_khoan_id = $1
+      `,
+      [accountId]
+    );
+
+    await client.query("COMMIT");
+
+    return profileResult.rows[0];
+  } catch (error) {
+    await client.query("ROLLBACK");
+    throw error;
+  } finally {
+    client.release();
+  }
+};
+
 module.exports = {
   findExistingAccount,
   registerPassenger,
   findAccountByIdentifier,
   getPassengerByAccountId,
+  updatePassengerProfile,
 };

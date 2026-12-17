@@ -68,8 +68,34 @@ const getMe = async (req, res) => {
   }
 };
 
+// Cập nhật hồ sơ Passenger hiện tại
+const updateMe = async (req, res) => {
+  try {
+    const passenger = await passengerAuthService.updateMyProfile(
+      req.user.tai_khoan_id,
+      req.body
+    );
+
+    return res.status(200).json({
+      success: true,
+      message: "Cập nhật thông tin hồ sơ thành công.",
+      data: passenger,
+    });
+  } catch (error) {
+    console.error("Passenger update profile error:", error);
+
+    return res.status(error.statusCode || 500).json({
+      success: false,
+      message: error.statusCode
+        ? error.message
+        : "Đã xảy ra lỗi khi cập nhật hồ sơ.",
+    });
+  }
+};
+
 module.exports = {
   register,
   login,
   getMe,
+  updateMe,
 };
