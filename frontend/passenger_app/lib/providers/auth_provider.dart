@@ -112,6 +112,42 @@ class AuthProvider extends ChangeNotifier {
     }
   }
 
+  // Cập nhật thông tin hồ sơ hành khách
+  Future<bool> updateProfile({
+    required String hoTen,
+    required String email,
+    required String soDienThoai,
+    required String ngaySinh,
+    required String gioiTinh,
+    String? anhDaiDien,
+  }) async {
+    _setLoading(true);
+    _errorMessage = null;
+
+    try {
+      final updatedPassenger = await _authService.updateProfile(
+        data: {
+          'ho_ten': hoTen,
+          'email': email.isEmpty ? null : email,
+          'so_dien_thoai': soDienThoai,
+          'ngay_sinh': ngaySinh.isEmpty ? null : ngaySinh,
+          'gioi_tinh': gioiTinh.isEmpty ? null : gioiTinh,
+          'anh_dai_dien': anhDaiDien,
+        },
+      );
+
+      _passenger = updatedPassenger;
+      _isAuthenticated = true;
+
+      return true;
+    } catch (e) {
+      _errorMessage = e.toString();
+      return false;
+    } finally {
+      _setLoading(false);
+    }
+  }
+
   // Kiểm tra trạng thái đăng nhập khi mở ứng dụng
   Future<void> checkAuth() async {
     _setLoading(true);

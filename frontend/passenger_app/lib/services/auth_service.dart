@@ -63,6 +63,27 @@ class AuthService {
     return PassengerModel.fromJson(data);
   }
 
+  // Cập nhật thông tin hồ sơ hành khách
+  Future<PassengerModel> updateProfile({
+    required Map<String, dynamic> data,
+  }) async {
+    final response = await _apiClient.put(ApiConstants.me, data: data);
+
+    final json = Map<String, dynamic>.from(response.data as Map);
+
+    if (json['success'] != true) {
+      throw ApiException(
+        message:
+            json['message']?.toString() ??
+            'Không thể cập nhật thông tin hồ sơ.',
+      );
+    }
+
+    final resultData = Map<String, dynamic>.from(json['data'] as Map);
+
+    return PassengerModel.fromJson(resultData);
+  }
+
   // Đăng xuất
   Future<void> logout() async {
     await _secureStorage.deleteToken();

@@ -11,9 +11,24 @@ class ProfileScreen extends StatelessWidget {
   String _formatDate(DateTime? date) {
     if (date == null) return 'Chưa cập nhật';
 
-    return '${date.day.toString().padLeft(2, '0')}/'
-        '${date.month.toString().padLeft(2, '0')}/'
-        '${date.year}';
+    final localDate = date.toLocal();
+
+    return '${localDate.day.toString().padLeft(2, '0')}/'
+        '${localDate.month.toString().padLeft(2, '0')}/'
+        '${localDate.year}';
+  }
+
+  String _formatGender(String? gender) {
+    switch (gender) {
+      case 'NAM':
+        return 'Nam';
+      case 'NU':
+        return 'Nữ';
+      case 'KHAC':
+        return 'Khác';
+      default:
+        return 'Chưa cập nhật';
+    }
   }
 
   Widget _infoItem({
@@ -87,6 +102,10 @@ class ProfileScreen extends StatelessWidget {
     if (!context.mounted) return;
 
     context.go('/login');
+  }
+
+  void _editProfile(BuildContext context) {
+    context.push('/profile/edit');
   }
 
   @override
@@ -203,11 +222,7 @@ class ProfileScreen extends StatelessWidget {
                       _infoItem(
                         icon: Icons.wc_outlined,
                         label: 'Giới tính',
-                        value: passenger.gioiTinh == 'NAM'
-                            ? 'Nam'
-                            : passenger.gioiTinh == 'NU'
-                            ? 'Nữ'
-                            : 'Chưa cập nhật',
+                        value: _formatGender(passenger.gioiTinh),
                       ),
 
                       _infoItem(
@@ -227,6 +242,32 @@ class ProfileScreen extends StatelessWidget {
 
                 const SizedBox(height: 24),
 
+                // Nút chỉnh sửa hồ sơ
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    onPressed: auth.isLoading
+                        ? null
+                        : () => _editProfile(context),
+                    icon: const Icon(Icons.edit_outlined),
+                    label: const Text(
+                      'CHỈNH SỬA HỒ SƠ',
+                      style: TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppTheme.primary,
+                      foregroundColor: Colors.white,
+                      minimumSize: const Size.fromHeight(52),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 14),
+
+                // Nút đăng xuất
                 SizedBox(
                   width: double.infinity,
                   child: OutlinedButton.icon(
